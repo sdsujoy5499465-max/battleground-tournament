@@ -2,35 +2,39 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Battleground Tournament</title>
+<link rel="icon" href="data:,">
 <style>
-:root{--bg:#1a1e17;--cd:#262c22;--ln:#3a4234;--ac:#d9a93c;--tx:#ece8dc;--mu:#9aa28f;--ok:#6fbf73;--er:#e0654f;color-scheme:dark}
+:root{--bg:#070b14;--cd:#0f1626;--ln:#1d2a44;--ac:#2f7cf6;--go:#f2b632;--tx:#e8eefc;--mu:#7f8db0;--ok:#4ade80;--er:#f0645a;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--tx);font:15px/1.55 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-button,input,textarea,select{font:inherit;color:inherit}
-input,textarea,select{width:100%;background:#1f241b;border:1px solid var(--ln);border-radius:6px;padding:10px;margin:4px 0 10px}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 0}
+button,input,textarea{font:inherit;color:inherit}
+input,textarea{width:100%;background:#0a1020;border:1px solid var(--ln);border-radius:8px;padding:10px;margin:4px 0 10px}
 :focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.b{background:var(--ac);color:#1a1e17;border:0;border-radius:6px;padding:10px 16px;font-weight:700;cursor:pointer}
-.b.g{background:transparent;color:var(--tx);border:1px solid var(--ln)}.b.r{background:var(--er);color:#fff}.b.s{padding:5px 10px;font-size:13px}
-.c{background:var(--cd);border:1px solid var(--ln);border-radius:10px;padding:14px;margin:10px 12px}
+.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer}
+.b.g{background:transparent;border:1px solid var(--ln)}.b.y{background:var(--go);color:#1a1200}.b.r{background:var(--er)}.b.s{padding:5px 10px;font-size:13px}
+.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:10px 12px}
 .mu{color:var(--mu);font-size:13px}.ok{color:var(--ok)}.er{color:var(--er)}
-#top{display:flex;align-items:center;gap:8px;padding:12px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:5}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--ln)}
+.pl{font-size:10px;font-weight:800;border-radius:5px;padding:1px 6px}.ad{background:var(--go);color:#1a1200}.pr{background:var(--ac);color:#fff}.vf{color:#3b9bff}
+#top{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--ln);position:sticky;top:0;background:var(--bg);z-index:5}
+#top img{height:30px;width:30px;border-radius:8px}
 #nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom);z-index:5}
-#nav button{flex:1;background:none;border:0;padding:12px 4px;color:var(--mu);cursor:pointer}
+#nav button{flex:1;background:none;border:0;padding:12px 2px;color:var(--mu);font-size:12px;cursor:pointer}
 #nav button.on{color:var(--ac);font-weight:700;box-shadow:inset 0 3px var(--ac)}
 #main{padding-bottom:84px;max-width:640px;margin:auto}
-.nt{background:#3a3217;border-left:4px solid var(--ac);margin:10px 12px;padding:10px 12px;border-radius:6px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.sp{flex:1}
-.ov{position:fixed;inset:0;background:#000a;z-index:9;display:flex;align-items:flex-end;justify-content:center}
-#sheet{background:var(--bg);width:100%;max-width:640px;max-height:88vh;overflow:auto;border-radius:14px 14px 0 0;padding:16px}
-#splash{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .4s}
-#splash-name{font-size:24px;font-weight:800;color:var(--ac)}
+.nt{background:#102244;border-left:4px solid var(--ac);margin:10px 12px;padding:10px 12px;border-radius:8px}
+.ov{position:fixed;inset:0;background:#000b;z-index:9;display:flex;align-items:flex-end;justify-content:center}
+#sheet{background:var(--bg);width:100%;max-width:640px;max-height:90vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px;border:1px solid var(--ln)}
+#splash{position:fixed;inset:0;background:var(--bg);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:opacity .4s}
+#splash img{width:96px;height:96px;border-radius:22px}#splash-name{font-size:22px;font-weight:800}
 #toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:30;display:none;max-width:90%}
-.msg{max-width:80%;padding:8px 12px;border-radius:12px;margin:4px 0;background:var(--cd);overflow-wrap:anywhere}.msg.me{margin-left:auto;background:#4a3d16}
-#view-signin{text-align:center;padding:40px 16px}
+.msg{max-width:80%;padding:8px 12px;border-radius:12px;margin:4px 0;background:var(--cd);overflow-wrap:anywhere}.msg.me{margin-left:auto;background:#12326b}
+#view-signin{text-align:center;padding:40px 16px}#view-signin img{width:110px;border-radius:24px}
 img{max-width:100%}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<div id="splash"><div id="splash-logo" style="font-size:48px">🎯</div><div id="splash-name">Battleground Tournament</div><div id="splash-tag" class="mu">Loading…</div></div>
+<div id="splash"><img id="sl" alt=""><div id="splash-name">Battleground Tournament</div><div class="mu">Loading…</div></div>
 <div id="app"></div><div id="toast" role="status"></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
@@ -39,19 +43,23 @@ import{getFirestore,doc,getDoc,setDoc,updateDoc,addDoc,deleteDoc,collection,quer
 
 const app=initializeApp({apiKey:"AIzaSyCYvMij0CDWSepi0eXP_5-w7AXeUT4VSZ4",authDomain:"battle-royal-tournament-fa254.firebaseapp.com",projectId:"battle-royal-tournament-fa254",storageBucket:"battle-royal-tournament-fa254.firebasestorage.app",messagingSenderId:"264161181063",appId:"1:264161181063:web:70871f43621225be176722",measurementId:"G-PGD3VM1Y0Z"});
 const auth=getAuth(app),db=getFirestore(app);
-const OWNER="sdsujoy5499465@gmail.com",HASHES=["48f4b47e7e6adbd8e2d405711613d0728fe056d51e9f71fa6647bb774d6ff570","eda0b68b535db8b5351411d0c6107ae914d2ae693bbbc4a65563c0bd7b71c236","16740bf13991fe083fbe5820cc8da08a5d88e5a48f44a3cfcc283c27b2797ba7"],KEY="br_app_v1";
+const OWNER="sdsujoy5499465@gmail.com",HASHES=["48f4b47e7e6adbd8e2d405711613d0728fe056d51e9f71fa6647bb774d6ff570","eda0b68b535db8b5351411d0c6107ae914d2ae693bbbc4a65563c0bd7b71c236","16740bf13991fe083fbe5820cc8da08a5d88e5a48f44a3cfcc283c27b2797ba7"],KEY="br_app_v1",LOGO="data:image/png;base64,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",AI_NAME="Battleground Tournament";
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const v=id=>($("#"+id)?.value||"").trim();
-const url=u=>/^https:\/\//i.test(u)?u:"";
+const url=u=>/^(https:\/\/|data:image\/)/i.test(u)?u:"";
+const money=n=>"₹"+(Number(n)||0);
 let me=null,authReady=false,S={brand:"Battleground Tournament",tag:"",notice:"",logo:"",qr5:"",qr50:""};
-let T=[],P=[],J=[],U=[],R={},M=[],tab="home",sh=null,thr=null,unlocked=sessionStorage.getItem(KEY+"_u")==="1",banMsg="",subs=[],thrUn=null,dirty=false;
+let T=[],P=[],Q=[],JN=[],U=[],R={},M=[],A=[],FILES={},tab="home",sh=null,thr=null,unlocked=sessionStorage.getItem(KEY+"_u")==="1",banMsg="",subs=[],thrUn=null,dirty=false;
+const logo=()=>url(S.logo)||LOGO;
+$("#sl").src=LOGO;$("link[rel=icon]").href=LOGO;
 
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display="none",3200)}
 async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 const isOwner=()=>me&&me.role==="owner";
+const pills=u=>(u?.role==="owner"?' <span class="pl ad">ADMIN</span> <span class="vf">✔</span>':"")+(u?.proUntil>Date.now()?' <span class="pl pr">PRO</span>':"");
 const nameOf=id=>U.find(u=>u.uid===id)?.name||"User";
-const badge=u=>u?.badge?` <span class="mu" title="Badge">🏅${esc(u.badge)}</span>`:"";
+const byTime=(a,b)=>(b.at?.seconds||9e9)-(a.at?.seconds||9e9);
 
 /* ---------- auth ---------- */
 onAuthStateChanged(auth,async u=>{
@@ -62,122 +70,161 @@ onAuthStateChanged(auth,async u=>{
       if(!s.exists()){
         const n=crypto.getRandomValues(new Uint32Array(1))[0]%900000+100000;
         const own=u.email===OWNER&&u.emailVerified;
-        await setDoc(ref,{uid:u.uid,brId:"BR-"+n,name:(u.displayName||"Player").slice(0,30),email:u.email||"",role:own?"owner":"player",banned:false,bio:"",badge:"",at:serverTimestamp()});
+        await setDoc(ref,{uid:u.uid,brId:"BR-"+n,name:(u.displayName||"Player").slice(0,30),email:u.email||"",role:own?"owner":"player",banned:false,bio:"",wallet:0,proUntil:0,at:serverTimestamp()});
         s=await getDoc(ref);
       }
       const d=s.data();
-      if(d.banned){banMsg="This account is banned. Reason: "+(d.banReason||"not given");await signOut(auth);}
-      else{me=d;banMsg="";listen();}
+      if(d.banned){banMsg="This account is banned. Reason: "+(d.banReason||"not given");await signOut(auth)}
+      else{me=d;banMsg="";listen()}
     }
   }catch(e){console.error(e);toast("Could not load: "+(e.code||e.message))}
   authReady=true;render();
   const sp=$("#splash");if(sp){sp.style.opacity=0;setTimeout(()=>sp.remove(),400)}
 });
-
 function unsub(){subs.forEach(f=>f());subs=[];thrUn&&thrUn();thrUn=null}
 function listen(){
-  const er=e=>console.error(e);
+  const er=e=>console.error(e),mine=c=>isOwner()?collection(db,c):query(collection(db,c),where("uid","==",me.uid));
   subs.push(onSnapshot(doc(db,"settings","app"),s=>{if(s.exists())S={...S,...s.data()};render()},er));
   subs.push(onSnapshot(query(collection(db,"tournaments"),orderBy("at","desc")),s=>{T=s.docs.map(d=>({id:d.id,...d.data()}));render()},er));
   subs.push(onSnapshot(query(collection(db,"posts"),orderBy("at","desc")),s=>{P=s.docs.map(d=>({id:d.id,...d.data()}));render()},er));
   subs.push(onSnapshot(collection(db,"users"),s=>{U=s.docs.map(d=>d.data());const m=U.find(x=>x.uid===me?.uid);if(m){if(m.banned){signOut(auth);return}me=m}render()},er));
-  const jq=isOwner()?collection(db,"joins"):query(collection(db,"joins"),where("uid","==",me.uid));
-  subs.push(onSnapshot(jq,s=>{J=s.docs.map(d=>({id:d.id,...d.data()}));render()},er));
+  subs.push(onSnapshot(mine("reqs"),s=>{Q=s.docs.map(d=>({id:d.id,...d.data()})).sort(byTime);render()},er));
+  subs.push(onSnapshot(mine("joins"),s=>{JN=s.docs.map(d=>({id:d.id,...d.data()}));render()},er));
 }
 
 /* ---------- views ---------- */
-function brand(){return(url(S.logo)?`<img src="${esc(S.logo)}" alt="" style="height:28px;border-radius:6px">`:"🎯")+`<b>${esc(S.brand)}</b>`}
 function render(){
   if(!authReady)return;
   const ae=document.activeElement;
-  if(ae&&/INPUT|TEXTAREA|SELECT/.test(ae.tagName)&&$("#app").contains(ae)){dirty=true;return}
+  if(ae&&/INPUT|TEXTAREA/.test(ae.tagName)&&ae.type!=="file"&&$("#app").contains(ae)){dirty=true;return}
   dirty=false;document.title=S.brand;
+  const keep={};document.querySelectorAll("#app input,#app textarea").forEach(e=>{if(e.id&&e.type!=="file")keep[e.id]=e.value});
   const a=$("#app");
-  if(!me){a.innerHTML=`<div id="view-signin"><div id="signin-logo-wrap" style="font-size:56px">${url(S.logo)?`<img src="${esc(S.logo)}" alt="" style="height:72px">`:"🎯"}</div><h1 id="signin-title">${esc(S.brand)}</h1>${banMsg?`<p id="ban-msg" class="er">${esc(banMsg)}</p>`:""}<button class="b" id="google" data-a="google">Sign in with Google</button></div>`;return}
-  const tabs=[["home","Tournaments"],["feed","Posts"],["chat","Chat"],["me","Profile"]];
-  if(isOwner())tabs.push(["admin","Console"]);
-  const body={home:vHome,feed:vFeed,chat:vChat,me:vMe,admin:vAdmin}[tab]();
-  a.innerHTML=`<div id="shell"><div id="top"><span id="toplogo" class="row">${brand()}</span></div><div id="main">${S.notice?`<div class="nt" id="notice">📢 ${esc(S.notice)}</div>`:""}${body}</div><div id="nav">${tabs.map(([k,l])=>`<button data-a="nav" data-id="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div></div>`+(sh?sheetHtml():"");
+  if(!me){a.innerHTML=`<div id="view-signin"><img src="${esc(logo())}" alt=""><h1>${esc(S.brand)}</h1>${banMsg?`<p class="er">${esc(banMsg)}</p>`:""}<button class="b" data-a="google">Sign in with Google</button></div>`;return}
+  const tabs=[["home","Home"],["feed","Feed"],["chat","Chat"],["wallet","Wallet"],["me","You"]];
+  if(isOwner())tabs.push(["admin","Admin"]);
+  const body={home:vHome,feed:vFeed,chat:vChat,wallet:vWallet,me:vMe,admin:vAdmin}[tab]();
+  a.innerHTML=`<div id="top"><img src="${esc(logo())}" alt=""><b>${esc(S.brand)}</b><span class="sp"></span><button class="b g s" data-a="ai">AI</button></div><div id="main">${S.notice?`<div class="nt">📢 ${esc(S.notice)}</div>`:""}${body}</div><div id="nav">${tabs.map(([k,l])=>`<button data-a="nav" data-id="${k}" class="${tab===k?"on":""}">${l}</button>`).join("")}</div>`+(sh?sheetHtml():"");
+  for(const id in keep){const e=$("#"+id);if(e&&keep[id]&&e.value!==keep[id])e.value=keep[id]}
 }
-function vHome(){return T.length?T.map(t=>{const j=J.find(x=>x.id===t.id+"_"+me.uid);return`<div class="c" data-a="open-tour" data-id="${t.id}" style="cursor:pointer"><div class="row"><b>${esc(t.title)}</b><span class="sp"></span>${j?`<span class="${j.status==="approved"?"ok":j.status==="rejected"?"er":"mu"}">${{approved:"Approved",rejected:"Rejected",pending:"Under review"}[j.status]}</span>`:""}</div><div class="mu">${esc(t.game)} · ${esc(t.date)} ${esc(t.time)}</div><div>Fee Tk ${esc(t.fee)} · Prize Tk ${esc(t.prize)} · Slots ${t.joined||0}/${t.slots}</div></div>`}).join(""):`<p class="c mu">No tournaments yet.${isOwner()?" Create the first one from the Console.":""}</p>`}
-function vFeed(){return`<div class="c"><textarea id="ptitle" rows="2" maxlength="500" placeholder="What's on your mind?"></textarea><button class="b" data-a="new-post">Post</button></div>`+(P.length?P.map(p=>{const liked=(p.likes||[]).includes(me.uid);return`<div class="c"><b>${esc(nameOf(p.uid))}</b>${badge(U.find(u=>u.uid===p.uid))}<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.text)}</p><div class="row"><button class="b g s" data-a="like" data-id="${p.id}">${liked?"❤️":"🤍"} ${(p.likes||[]).length}</button><button class="b g s" data-a="report" data-id="${p.id}">Report</button>${p.uid===me.uid||isOwner()?`<button class="b g s" data-a="del-post" data-id="${p.id}">Delete</button>`:""}</div></div>`}).join(""):`<p class="c mu">No posts yet.</p>`)}
+function vHome(){
+  const l=T.filter(t=>t.status==="open"||t.hostUid===me.uid||isOwner());
+  return`<div class="c"><button class="b ${isOwner()?"":"y"}" style="width:100%" data-a="host">Create tournament · ${isOwner()?"free":"₹5"}</button></div>`+(l.length?l.map(t=>{const j=JN.find(x=>x.id===t.id+"_"+me.uid);return`<div class="c" data-a="open-tour" data-id="${t.id}" style="cursor:pointer"><div class="row"><b>${esc(t.title)}</b><span class="sp"></span>${t.status!=="open"?`<span class="${t.status==="rejected"?"er":"mu"}">${t.status==="rejected"?"Rejected":"Awaiting approval"}</span>`:j?'<span class="ok">Joined</span>':""}</div><div class="mu">${esc(t.game)} · hosted by ${esc(t.hostName)} · ${esc(t.date)} ${esc(t.time)}</div><div>Entry ${money(t.fee)} · Prize ${money(t.prize)} to the winner · Slots ${t.joined||0}/${t.slots}</div></div>`}).join(""):`<p class="c mu">No tournaments yet.</p>`)}
+function vFeed(){return`<div class="c"><textarea id="ptext" rows="2" maxlength="500" placeholder="What's on your mind?"></textarea><button class="b" data-a="new-post">Post</button></div>`+(P.length?P.map(p=>{const lk=(p.likes||[]).includes(me.uid);return`<div class="c"><b>${esc(nameOf(p.uid))}</b>${pills(U.find(u=>u.uid===p.uid))}<p style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(p.text)}</p><div class="row"><button class="b g s" data-a="like" data-id="${p.id}">${lk?"❤️":"🤍"} ${(p.likes||[]).length}</button>${p.uid===me.uid||isOwner()?`<button class="b g s" data-a="del-post" data-id="${p.id}">Delete</button>`:""}</div></div>`}).join(""):`<p class="c mu">No posts yet.</p>`)}
 function vChat(){
   if(thr){const o=U.find(u=>u.uid===thr);return`<div class="c"><div class="row"><button class="b g s" data-a="back">← Back</button><b>${esc(o?.name)}</b></div><div id="thread" style="min-height:200px;margin:10px 0">${M.length?M.map(m=>`<div class="msg ${m.from===me.uid?"me":""}">${esc(m.text)}</div>`).join(""):'<p class="mu">Send the first message.</p>'}</div><div class="row"><input id="msgtext" maxlength="500" placeholder="Type a message" style="flex:1;margin:0"><button class="b" data-a="send">Send</button></div></div>`}
   const l=U.filter(u=>u.uid!==me.uid&&!u.banned);
-  return l.length?l.map(u=>`<div class="c row"><div><b>${esc(u.name)}</b>${badge(u)}<div class="mu">${esc(u.brId)}</div></div><span class="sp"></span><button class="b s" data-a="open-thread" data-id="${u.uid}">Chat</button></div>`).join(""):`<p class="c mu">No one to chat with yet.</p>`}
-function vMe(){return`<div class="c"><p>ID: <b>${esc(me.brId)}</b>${badge(me)}</p><label>Name</label><input id="me-name" maxlength="30" value="${esc(me.name)}"><label>Bio</label><textarea id="me-bio" rows="3" maxlength="150">${esc(me.bio)}</textarea><div class="row"><button class="b" data-a="save-me">Save</button><button class="b g" data-a="switch">Sign out</button></div></div>`}
+  return l.length?l.map(u=>`<div class="c row"><div><b>${esc(u.name)}</b>${pills(u)}<div class="mu">${esc(u.brId)}</div></div><span class="sp"></span><button class="b s" data-a="open-thread" data-id="${u.uid}">Chat</button></div>`).join(""):`<p class="c mu">No one to chat with yet.</p>`}
+const payBox=(k,qr,amt,label,act)=>`<div class="c"><h3>${label}</h3>${url(qr)?`<img src="${esc(qr)}" alt="Payment QR" style="max-width:200px;display:block;margin:8px 0">`:`<p class="mu">The admin has not added this QR yet.</p>`}<p class="mu">Pay exactly ${money(amt)}. Then add the transaction ID and a screenshot of the payment screen only.</p><input id="${k}-trx" maxlength="40" placeholder="Transaction ID"><label class="mu">Payment screenshot</label><input id="${k}-shot" type="file" accept="image/*" data-f="${k}-shot"><div class="mu" id="${k}-shot-n">${esc(FILES[k+"-shot"]?.name||"No file chosen")}</div><button class="b ${k==="wb"?"y":""}" data-a="${act}" style="margin-top:8px">I have paid ${money(amt)}</button></div>`;
+function vWallet(){
+  const mine=Q.filter(r=>r.uid===me.uid&&(r.type==="topup"||r.type==="badge")).slice(0,5);
+  return`<div class="c"><div class="mu">Balance</div><div style="font-size:34px;font-weight:800">${money(me.wallet)}</div><div class="mu">Spendable on tournaments only · never withdrawable</div></div>`+payBox("wt",S.qr5,5,"Add money · ₹5","submit-topup")+`<div class="c"><h3>Pro badge · ₹50 · 2 months</h3><p class="mu">${me.proUntil>Date.now()?"Active until "+new Date(me.proUntil).toLocaleDateString():"Not a Pro member. The badge is display only."}</p></div>`+payBox("wb",S.qr50,50,"Pay for Pro badge","submit-badge")+(mine.length?`<div class="c"><h3>Your requests</h3>${mine.map(r=>`<div class="kv"><span>${r.type==="topup"?"Add ₹5":"Pro badge ₹50"}</span><span class="${r.status==="approved"?"ok":r.status==="rejected"?"er":"mu"}">${r.status}</span></div>`).join("")}</div>`:"")}
+function vMe(){return`<div class="c"><p><b>${esc(me.name)}</b>${pills(me)}<br><span class="mu">UID ${esc(me.brId)} · wallet ${money(me.wallet)}</span></p><label>Name</label><input id="me-name" maxlength="30" value="${esc(me.name)}"><label>Bio</label><textarea id="me-bio" rows="3" maxlength="150">${esc(me.bio)}</textarea><div class="row"><button class="b" data-a="save-me">Save profile</button><button class="b g" data-a="switch">Sign out</button></div></div>`}
+function reqCard(r){const t=T.find(x=>x.id===r.tid);return`<div class="kv" style="display:block"><b>${esc(r.name)}</b> <span class="mu">${esc(r.brId)}</span><div>${r.type==="join"?"Join: "+esc(t?.title||"deleted")+" · in-game "+esc(r.game):r.type==="topup"?"Add ₹5":"Pro badge ₹50"}</div>${r.trx?`<div>Txn: <b>${esc(r.trx)}</b></div>`:""}${r.shot?`<img src="${esc(r.shot)}" alt="screenshot" style="max-width:100%;max-height:260px;border-radius:8px">`:""}<div class="row" style="margin-top:6px"><button class="b s" data-a="approve" data-id="${r.id}">Approve</button><button class="b r s" data-a="reject" data-id="${r.id}">Reject</button></div></div>`}
+const qrPick=(k,l,cur)=>`<label class="mu">${l} (choose a new image to replace it)</label>${url(cur)?`<img src="${esc(cur)}" alt="" style="max-width:110px;display:block;margin:4px 0">`:""}<input type="file" accept="image/*" data-f="${k}"><div class="mu" id="${k}-n">${esc(FILES[k]?.name||"No new file")}</div>`;
 function vAdmin(){
-  if(!unlocked)return`<div class="c"><p>Enter the password to open the console.</p><input id="gate-pw" type="password" autocomplete="off"><button class="b" data-a="gate-submit">Unlock</button></div>`;
-  const pend=J.filter(j=>j.status==="pending");
-  return`<div class="c"><h3>New tournament</h3><input id="f-title" placeholder="Title" maxlength="60"><input id="f-game" placeholder="Game (e.g. Free Fire)" maxlength="30"><div class="row"><input id="f-fee" type="number" min="0" placeholder="Fee (Tk)" style="flex:1"><input id="f-prize" placeholder="Prize (Tk)" style="flex:1"><input id="f-slots" type="number" min="2" max="100" placeholder="Slots" style="flex:1"></div><div class="row"><input id="f-date" type="date" style="flex:1"><input id="f-time" type="time" style="flex:1"></div><input id="f-room" placeholder="Room ID and password (only approved players see this)" maxlength="80"><textarea id="f-rules" rows="3" placeholder="Rules" maxlength="800"></textarea><button class="b" data-a="do-create" id="create-tour">Create</button></div>
-  <div class="c"><h3>Join requests (${pend.length})</h3>${pend.length?pend.map(j=>{const t=T.find(x=>x.id===j.tid);return`<div style="border-top:1px solid var(--ln);padding:8px 0"><b>${esc(j.name)}</b> <span class="mu">${esc(j.brId)}</span><div>${esc(t?.title||"Deleted")} · In-game name: ${esc(j.game)}</div><div>Transaction: <b>${esc(j.trx||"Free")}</b></div><div class="row" style="margin-top:6px"><button class="b s" data-a="approve" data-id="${j.id}">Approve</button><button class="b r s" data-a="reject" data-id="${j.id}">Reject</button></div></div>`}).join(""):'<p class="mu">No pending requests.</p>'}</div>
-  <div class="c"><h3>App settings</h3><input id="c-name" placeholder="App name" maxlength="40" value="${esc(S.brand)}"><input id="c-tag" placeholder="Tagline" maxlength="80" value="${esc(S.tag)}"><input id="c-logo-url" placeholder="Logo link (https://…)" value="${esc(S.logo)}"><input id="c-qr5" placeholder="Payment QR link (fee Tk 5 or less)" value="${esc(S.qr5)}"><input id="c-qr50" placeholder="Payment QR link (fee above Tk 5)" value="${esc(S.qr50)}"><textarea id="c-notice" rows="2" maxlength="300" placeholder="Notice (leave empty to remove)">${esc(S.notice)}</textarea><button class="b" data-a="c-save" id="c-save">Save</button></div>
-  <div class="c"><h3>Manage users</h3><input id="ban-uid" placeholder="BR-XXXXXX" maxlength="9"><input id="ban-reason" placeholder="Reason for ban" maxlength="120"><div class="row"><button class="b r s" data-a="ban-user">Ban</button><button class="b g s" data-a="unban">Unban</button></div><hr style="border-color:var(--ln)"><input id="badge-uid" placeholder="BR-XXXXXX" maxlength="9"><input id="badge-msg" placeholder="Badge text (empty = remove)" maxlength="20"><button class="b s" data-a="badge">Set badge</button></div>`}
+  if(!unlocked)return`<div class="c"><p>Enter the console password.</p><input id="gate-pw" type="password" autocomplete="off"><button class="b" data-a="gate-submit">Unlock</button></div>`;
+  const pq=Q.filter(r=>r.status==="pending"),pt=T.filter(t=>t.status==="pending");
+  return`<div class="c"><h3>Requests (${pq.length})</h3>${pq.length?pq.map(reqCard).join(""):'<p class="mu">Nothing pending.</p>'}</div>
+  <div class="c"><h3>Tournaments to approve (${pt.length})</h3>${pt.length?pt.map(t=>`<div class="kv" style="display:block"><b>${esc(t.title)}</b> <span class="mu">by ${esc(t.hostName)}</span><div>${esc(t.game)} · entry ${money(t.fee)} · prize ${money(t.prize)} · ${t.slots} slots</div><div class="row" style="margin-top:6px"><button class="b s" data-a="approve-tour" data-id="${t.id}">Approve (charge ₹5)</button><button class="b r s" data-a="reject-tour" data-id="${t.id}">Reject</button></div></div>`).join(""):'<p class="mu">Nothing pending.</p>'}</div>
+  <div class="c"><h3>App settings</h3><input id="c-name" placeholder="App name" maxlength="40" value="${esc(S.brand)}"><input id="c-tag" placeholder="Tagline" maxlength="80" value="${esc(S.tag)}"><input id="c-logo-url" placeholder="Logo image link (optional, https://…)" value="${esc(S.logo)}">${qrPick("q5","₹5 QR",S.qr5)}${qrPick("q50","₹50 QR",S.qr50)}<textarea id="c-notice" rows="2" maxlength="300" placeholder="Notice bar (empty = remove)">${esc(S.notice)}</textarea><button class="b" data-a="c-save">Save settings</button></div>
+  <div class="c"><h3>Ban / unban by UID</h3><input id="ban-uid" placeholder="BR-XXXXXX" maxlength="9"><input id="ban-reason" placeholder="Reason shown to the user" maxlength="120"><div class="row"><button class="b r s" data-a="ban-user">Ban</button><button class="b g s" data-a="unban">Unban</button></div></div>`}
+function hostSheet(){return`<h3>Create tournament</h3><p class="mu">${isOwner()?"Free for admin. Goes live instantly.":"Costs ₹5 from your wallet (balance "+money(me.wallet)+"), charged when the admin approves it."}</p><label>Tournament name</label><input id="f-title" maxlength="60"><label>Game</label><input id="f-game" maxlength="30" placeholder="e.g. Free Fire"><div class="row"><div style="flex:1"><label>Entry fee (₹)</label><input id="f-fee" type="number" min="0" max="1000"></div><div style="flex:1"><label>Prize (₹)</label><input id="f-prize" type="number" min="0" max="100000"></div><div style="flex:1"><label>Slots</label><input id="f-slots" type="number" min="2" max="100"></div></div><div class="row"><div style="flex:1"><label>Date</label><input id="f-date" type="date"></div><div style="flex:1"><label>Time</label><input id="f-time" type="time"></div></div><label>Room ID</label><input id="f-room" maxlength="80" placeholder="Only approved players will see this"><label>Rules</label><textarea id="f-rules" rows="3" maxlength="800"></textarea><button class="b" data-a="do-create">Create tournament</button>`}
+function tourSheet(t){
+  const j=JN.find(x=>x.id===t.id+"_"+me.uid),rq=Q.find(x=>x.type==="join"&&x.tid===t.id&&x.uid===me.uid&&x.status==="pending"),fee=Number(t.fee)||0;
+  const row=(k,val)=>`<div class="kv"><span class="mu">${k}</span><b>${val}</b></div>`;
+  let h=`<h3>${esc(t.title)}</h3><p class="mu">${esc(t.game)} · hosted by ${esc(t.hostName)} ${t.hostUid!==me.uid?`<button class="b g s" data-a="open-thread" data-id="${t.hostUid}">Chat</button>`:""}</p>`+row("Entry fee",money(fee))+row("Tournament prize",money(t.prize)+" to the winner")+row("Date",esc(t.date))+row("Time",esc(t.time))+row("Slots",(t.joined||0)+" / "+t.slots)+row("Room ID",R[t.id]?esc(R[t.id]):"Visible after you join")+`<p class="mu" style="white-space:pre-wrap">${esc(t.rules)}</p><p class="mu">The prize is promised by the host. ${esc(S.brand)} does not hold or pay prize money.</p>`;
+  if(t.status!=="open")h+=`<p class="mu">This tournament is ${t.status==="rejected"?"rejected":"awaiting admin approval"}.</p>`;
+  else if(j||t.hostUid===me.uid)h+=`<p class="ok">✅ ${j?"You are in this tournament.":"You are the host."}</p>`;
+  else if(rq)h+=`<p class="mu">⏳ Your request is waiting for admin approval.</p>`;
+  else if((t.joined||0)>=t.slots)h+=`<p class="er">All slots are full.</p>`;
+  else h+=`<label>In-game name</label><input id="ev-game" maxlength="30">${(me.wallet||0)<fee?`<p class="er">Your wallet (${money(me.wallet)}) is below the entry fee. Add money in Wallet first.</p>`:""}<button class="b" data-a="join">Join · ${money(fee)} from wallet</button>`;
+  return h}
+const FAQ=[["How do I create a tournament?","Open Home and tap Create tournament. Fill in the name, game, entry fee, prize, slots, date, time, room ID and rules. For admin it is free. For players it costs ₹5 from the wallet, charged when the admin approves it."],["How do I pay?","Open Wallet, scan the ₹5 QR and pay exactly ₹5. Then enter the transaction ID, upload a screenshot of the payment screen and tap I have paid. After the admin approves, ₹5 is added to your balance. Wallet money can be spent on tournaments only and cannot be withdrawn."],["How do I join a tournament?","Open the tournament, enter your in-game name and tap Join. The entry fee is taken from your wallet when the admin approves you. After that the room ID appears on the tournament page."],["What is the Pro badge?","Pro costs ₹50 for 2 months. Pay from Wallet with the ₹50 QR, transaction ID and screenshot. It is a display badge only and gives no extra winnings."],["Who pays the prize?","The prize is promised by the host of each tournament. "+AI_NAME+" does not hold or pay prize money."],["I cannot see the room ID","The room ID is visible only to approved players, and only on that tournament page. If your request is still pending, wait for the admin or message the host in Chat."]];
+const KW=[[/creat|host|organi/,0],[/pay|qr|wallet|money|balance|add|fund/,1],[/join|enter|regist/,2],[/badge|pro\b/,3],[/prize|winner|reward/,4],[/room|id\b/,5]];
+function aiSheet(){return`<h3>${esc(AI_NAME)} assistant</h3><div id="ai-log">${A.length?A.map(m=>`<div class="msg ${m.me?"me":""}">${esc(m.t)}</div>`).join(""):'<p class="mu">Ask me how tournaments, payments and badges work.</p>'}</div><div class="row" style="margin:8px 0">${FAQ.map((f,i)=>`<button class="b g s" data-a="ai-q" data-id="${i}">${esc(f[0])}</button>`).join("")}</div><div class="row"><input id="ai-text" maxlength="200" placeholder="Ask a question" style="flex:1;margin:0"><button class="b" data-a="ai-send">Ask</button></div>`}
 function sheetHtml(){
-  const t=T.find(x=>x.id===sh);if(!t){sh=null;return""}
-  const j=J.find(x=>x.id===t.id+"_"+me.uid),full=(t.joined||0)>=t.slots;
-  let h=`<h3>${esc(t.title)}</h3><p class="mu">${esc(t.game)} · ${esc(t.date)} ${esc(t.time)}</p><p>Fee Tk ${esc(t.fee)} · Prize Tk ${esc(t.prize)} · Slots ${t.joined||0}/${t.slots}</p><p class="mu" style="white-space:pre-wrap">${esc(t.rules)}</p>`;
-  if(j?.status==="approved")h+=`<div class="c ok">✅ Approved. Room: <b>${esc(R[t.id]??"Loading…")}</b></div>`;
-  else if(j?.status==="pending")h+=`<p class="mu">⏳ Your request is under review.</p>`;
-  else if(j?.status==="rejected")h+=`<p class="er">Your request was rejected.</p>`;
-  else if(full)h+=`<p class="er">All slots are full.</p>`;
-  else{
-    const qr=url(Number(t.fee)<=5?S.qr5:S.qr50);
-    if(Number(t.fee)>0)h+=(qr?`<img src="${esc(qr)}" alt="Payment QR" style="max-width:220px;display:block;margin:8px 0">`:`<p class="mu">Ask the admin for payment instructions.</p>`)+`<label>Transaction ID</label><input id="ev-trx" maxlength="40">`;
-    h+=`<label>In-game name</label><input id="ev-game" maxlength="30"><button class="b" data-a="submit-evidence" id="submit-evidence">Join</button>`;
-  }
-  return`<div class="ov" data-a="close-sheet"><div id="sheet" role="dialog" aria-modal="true"><div id="sheet-body">${h}</div><button class="b g" style="margin-top:12px" data-a="close-sheet" id="close-sheet">Close</button></div></div>`;
-}
+  let h="";
+  if(sh.k==="tour"){const t=T.find(x=>x.id===sh.id);if(!t){sh=null;return""}h=tourSheet(t)}
+  else if(sh.k==="host")h=hostSheet();else h=aiSheet();
+  return`<div class="ov" data-a="close-sheet"><div id="sheet" role="dialog" aria-modal="true">${h}<button class="b g" style="margin-top:12px" data-a="close-btn">Close</button></div></div>`}
 
 /* ---------- actions ---------- */
 const need=(c,m)=>{if(!c){toast(m);return false}return true};
 const byBr=id=>U.find(u=>u.brId===id.toUpperCase());
+function readShot(k,mx=640,ql=.6){return new Promise((ok,no)=>{const f=FILES[k];if(!f)return no(new Error("Choose the payment screenshot"));if(!/^image\//.test(f.type))return no(new Error("Screenshot must be an image"));const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const z=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*z);c.height=Math.round(im.height*z);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",ql))};im.onerror=()=>no(new Error("Could not read the image"));im.src=u})}
+async function submitPay(k,type,amount){
+  const trx=v(k+"-trx");
+  if(!need(trx.length>=6,"Enter the transaction ID"))return;
+  if(!need(FILES[k+"-shot"],"Choose the payment screenshot"))return;
+  if(!need(!Q.some(r=>r.trx===trx&&r.uid===me.uid),"You already used this transaction ID"))return;
+  const shot=await readShot(k+"-shot");
+  await addDoc(collection(db,"reqs"),{type,amount,uid:me.uid,name:me.name,brId:me.brId,trx,shot,status:"pending",at:serverTimestamp()});
+  delete FILES[k+"-shot"];$("#"+k+"-trx").value="";toast("Sent. Waiting for admin approval.");render()
+}
+function openTour(id){sh={k:"tour",id};render();getDoc(doc(db,"rooms",id)).then(d=>{R[id]=d.exists()?d.data().room:"";render()}).catch(()=>{R[id]="";render()})}
 const actions={
   async google(){try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){if(e.code!=="auth/popup-closed-by-user")toast("Sign-in failed: "+(e.code||e.message))}},
   async switch(){await signOut(auth);tab="home";unlocked=false;sessionStorage.removeItem(KEY+"_u")},
   nav(el){tab=el.dataset.id;thr=null;thrUn&&thrUn();thrUn=null;render()},
-  "open-tour"(el){sh=el.dataset.id;render();const j=J.find(x=>x.id===sh+"_"+me.uid);if(j?.status==="approved"||isOwner())getDoc(doc(db,"rooms",sh)).then(d=>{R[sh]=d.exists()?d.data().room:"";render()}).catch(()=>{})},
+  "open-tour"(el){openTour(el.dataset.id)},
+  host(){sh={k:"host"};render()},
+  ai(){sh={k:"ai"};render()},
+  "close-btn"(){sh=null;render()},
   "close-sheet"(el,ev){if(ev.target!==el)return;sh=null;render()},
-  async "submit-evidence"(){
-    const t=T.find(x=>x.id===sh);if(!t)return;
-    const game=v("ev-game"),trx=v("ev-trx"),paid=Number(t.fee)>0;
-    if(!need(game.length>=2,"Enter your in-game name"))return;
-    if(!need(!paid||trx.length>=6,"Enter a valid transaction ID"))return;
-    if(!need((t.joined||0)<t.slots,"Slots full"))return;
-    await setDoc(doc(db,"joins",t.id+"_"+me.uid),{tid:t.id,uid:me.uid,name:me.name,brId:me.brId,game,trx,status:"pending",at:serverTimestamp()});
-    toast("Request sent")
+  "ai-q"(el){const f=FAQ[el.dataset.id];A.push({me:1,t:f[0]},{t:f[1]});render()},
+  "ai-send"(){const q=v("ai-text");if(!need(q,"Type a question"))return;const m=KW.find(k=>k[0].test(q.toLowerCase()));A.push({me:1,t:q},{t:m?FAQ[m[1]][1]:"I can help with creating tournaments, payments, joining, the Pro badge and prizes. Try one of the questions above."});$("#ai-text").value="";render()},
+  async "submit-topup"(){await submitPay("wt","topup",5)},
+  async "submit-badge"(){await submitPay("wb","badge",50)},
+  async join(){
+    const t=T.find(x=>x.id===sh.id);if(!t)return;const game=v("ev-game"),fee=Number(t.fee)||0;
+    if(!need(game.length>=2,"Enter your in-game name")||!need((me.wallet||0)>=fee,"Wallet balance is too low")||!need((t.joined||0)<t.slots,"Slots full"))return;
+    await addDoc(collection(db,"reqs"),{type:"join",tid:t.id,game,uid:me.uid,name:me.name,brId:me.brId,status:"pending",at:serverTimestamp()});toast("Request sent")
+  },
+  async "do-create"(){
+    const d={title:v("f-title"),game:v("f-game"),fee:Number(v("f-fee")),prize:Number(v("f-prize")),slots:parseInt(v("f-slots"),10),date:v("f-date"),time:v("f-time"),rules:v("f-rules")},room=v("f-room");
+    if(!need(d.title.length>=3,"Enter the tournament name")||!need(d.game,"Enter the game")||!need(Number.isFinite(d.fee)&&d.fee>=0&&d.fee<=1000,"Entry fee must be 0–1000")||!need(Number.isFinite(d.prize)&&d.prize>=0,"Enter the prize")||!need(d.slots>=2&&d.slots<=100,"Slots must be 2–100")||!need(d.date&&d.time,"Enter date and time")||!need(room,"Enter the room ID")||!need(d.rules,"Enter the rules"))return;
+    if(!isOwner()&&!need((me.wallet||0)>=5,"You need ₹5 in your wallet to create a tournament"))return;
+    const b=writeBatch(db),r=doc(collection(db,"tournaments"));
+    b.set(r,{...d,joined:0,status:isOwner()?"open":"pending",hostUid:me.uid,hostName:me.name,at:serverTimestamp()});b.set(doc(db,"rooms",r.id),{room,uid:me.uid});
+    await b.commit();sh=null;toast(isOwner()?"Tournament created":"Sent for admin approval");render()
   },
   async "gate-submit"(){const h=await sha(v("gate-pw"));if(!need(HASHES.includes(h),"Wrong password"))return;unlocked=true;sessionStorage.setItem(KEY+"_u","1");render()},
-  async "do-create"(){
-    const d={title:v("f-title"),game:v("f-game"),fee:Number(v("f-fee")),prize:v("f-prize"),slots:parseInt(v("f-slots"),10),date:v("f-date"),time:v("f-time"),rules:v("f-rules")},room=v("f-room");
-    if(!need(d.title.length>=3,"Enter a title")||!need(d.game,"Enter the game name")||!need(Number.isFinite(d.fee)&&d.fee>=0,"Enter a valid fee")||!need(d.prize,"Enter the prize")||!need(d.slots>=2&&d.slots<=100,"Slots must be 2–100")||!need(d.date&&d.time,"Enter date and time")||!need(room,"Enter the room details")||!need(d.rules,"Enter the rules"))return;
-    const b=writeBatch(db),r=doc(collection(db,"tournaments"));
-    b.set(r,{...d,joined:0,at:serverTimestamp()});b.set(doc(db,"rooms",r.id),{room});
-    await b.commit();toast("Tournament created");tab="home";render()
-  },
   async approve(el){
-    const j=J.find(x=>x.id===el.dataset.id),t=T.find(x=>x.id===j?.tid);if(!j||!t)return toast("Tournament not found");
-    if(!need((t.joined||0)<t.slots,"Slots full"))return;
-    const b=writeBatch(db);b.update(doc(db,"joins",j.id),{status:"approved"});b.update(doc(db,"tournaments",t.id),{joined:increment(1)});await b.commit();toast("Approved")
+    const r=Q.find(x=>x.id===el.dataset.id);if(!r||r.status!=="pending")return;
+    const u=U.find(x=>x.uid===r.uid);if(!need(u,"User not found"))return;
+    const b=writeBatch(db),ur=doc(db,"users",u.uid);
+    if(r.type==="topup"||r.type==="badge"){
+      if(!need(!Q.some(x=>x.id!==r.id&&x.trx===r.trx&&x.status==="approved"),"This transaction ID was already approved"))return;
+      if(r.type==="topup")b.update(ur,{wallet:increment(5)});else b.update(ur,{proUntil:Math.max(Date.now(),u.proUntil||0)+60*864e5});
+    }else{
+      const t=T.find(x=>x.id===r.tid);if(!need(t,"Tournament not found"))return;const fee=Number(t.fee)||0;
+      if(!need(!JN.some(x=>x.id===t.id+"_"+u.uid),"Already joined")||!need((u.wallet||0)>=fee,"Player wallet is too low")||!need((t.joined||0)<t.slots,"Slots full"))return;
+      b.update(ur,{wallet:increment(-fee)});b.update(doc(db,"tournaments",t.id),{joined:increment(1)});b.set(doc(db,"joins",t.id+"_"+u.uid),{tid:t.id,uid:u.uid,status:"approved",at:serverTimestamp()});
+    }
+    b.update(doc(db,"reqs",r.id),{status:"approved"});await b.commit();toast("Approved")
   },
-  async reject(el){await updateDoc(doc(db,"joins",el.dataset.id),{status:"rejected"});toast("Rejected")},
+  async reject(el){await updateDoc(doc(db,"reqs",el.dataset.id),{status:"rejected"});toast("Rejected")},
+  async "approve-tour"(el){
+    const t=T.find(x=>x.id===el.dataset.id),h=U.find(x=>x.uid===t?.hostUid);if(!need(t&&h,"Not found")||!need((h.wallet||0)>=5,"Host wallet is below ₹5"))return;
+    const b=writeBatch(db);b.update(doc(db,"tournaments",t.id),{status:"open"});b.update(doc(db,"users",h.uid),{wallet:increment(-5)});await b.commit();toast("Tournament is live")
+  },
+  async "reject-tour"(el){await updateDoc(doc(db,"tournaments",el.dataset.id),{status:"rejected"});toast("Rejected")},
   async "c-save"(){
-    const l=v("c-logo-url"),q5=v("c-qr5"),q50=v("c-qr50");
-    if(!need(v("c-name").length>=2,"Enter the app name"))return;
-    if(!need(!l||url(l),"Logo link must start with https://")||!need(!q5||url(q5),"QR link must start with https://")||!need(!q50||url(q50),"QR link must start with https://"))return;
-    await setDoc(doc(db,"settings","app"),{brand:v("c-name"),tag:v("c-tag"),logo:l,qr5:q5,qr50:q50,notice:v("c-notice")});toast("Saved")
+    const l=v("c-logo-url");let a=S.qr5||"",b=S.qr50||"";
+    if(!need(v("c-name").length>=2,"Enter the app name")||!need(!l||url(l),"Links must start with https://")||!need(!a||url(a),"Links must start with https://")||!need(!b||url(b),"Links must start with https://"))return;
+    if(FILES.q5)a=await readShot("q5",700,.85);if(FILES.q50)b=await readShot("q50",700,.85);
+    await setDoc(doc(db,"settings","app"),{brand:v("c-name"),tag:v("c-tag"),logo:l,qr5:a,qr50:b,notice:v("c-notice")});FILES={};toast("Saved");render()
   },
   async "ban-user"(){const u=byBr(v("ban-uid"));if(!need(u,"No user with this ID")||!need(u.uid!==me.uid,"You cannot ban yourself")||!need(v("ban-reason"),"Enter a reason"))return;await updateDoc(doc(db,"users",u.uid),{banned:true,banReason:v("ban-reason")});toast(u.name+" banned")},
   async unban(){const u=byBr(v("ban-uid"));if(!need(u,"No user with this ID"))return;await updateDoc(doc(db,"users",u.uid),{banned:false,banReason:""});toast("Ban lifted")},
-  async badge(){const u=byBr(v("badge-uid"));if(!need(u,"No user with this ID"))return;await updateDoc(doc(db,"users",u.uid),{badge:v("badge-msg")});toast("Badge updated")},
-  async "new-post"(){const t=v("ptitle");if(!need(t.length>=1,"Write something"))return;await addDoc(collection(db,"posts"),{uid:me.uid,text:t,likes:[],at:serverTimestamp()})},
+  async "new-post"(){const t=v("ptext");if(!need(t,"Write something"))return;await addDoc(collection(db,"posts"),{uid:me.uid,text:t,likes:[],at:serverTimestamp()});$("#ptext").value=""},
   async like(el){const p=P.find(x=>x.id===el.dataset.id);if(!p)return;await updateDoc(doc(db,"posts",p.id),{likes:(p.likes||[]).includes(me.uid)?arrayRemove(me.uid):arrayUnion(me.uid)})},
   async "del-post"(el){if(confirm("Delete this post?"))await deleteDoc(doc(db,"posts",el.dataset.id))},
-  async report(el){await addDoc(collection(db,"reports"),{post:el.dataset.id,by:me.uid,at:serverTimestamp()});toast("Report sent")},
   async "save-me"(){const n=v("me-name");if(!need(n.length>=2,"Name must be at least 2 characters"))return;await updateDoc(doc(db,"users",me.uid),{name:n,bio:v("me-bio")});toast("Saved")},
   "open-thread"(el){
-    thr=el.dataset.id;M=[];const pid=[me.uid,thr].sort().join("_");
-    thrUn&&thrUn();thrUn=onSnapshot(query(collection(db,"dms",pid,"msgs"),orderBy("at")),s=>{M=s.docs.map(d=>d.data());render();const t=$("#thread");t&&t.lastElementChild?.scrollIntoView()},e=>toast("Chat failed to load"));render()
+    thr=el.dataset.id;tab="chat";sh=null;M=[];const pid=[me.uid,thr].sort().join("_");
+    thrUn&&thrUn();thrUn=onSnapshot(query(collection(db,"dms",pid,"msgs"),orderBy("at")),s=>{M=s.docs.map(d=>d.data());render();$("#thread")?.lastElementChild?.scrollIntoView()},()=>toast("Chat failed to load"));render()
   },
   back(){thr=null;thrUn&&thrUn();thrUn=null;render()},
   async send(){const t=v("msgtext");if(!need(t,"Type a message"))return;$("#msgtext").value="";await addDoc(collection(db,"dms",[me.uid,thr].sort().join("_"),"msgs"),{from:me.uid,text:t,at:serverTimestamp()})}
@@ -185,12 +232,11 @@ const actions={
 document.addEventListener("click",async ev=>{
   const el=ev.target.closest("[data-a]");if(!el)return;
   const f=actions[el.dataset.a];if(!f)return;
-  if(el.dataset.a==="close-sheet"&&ev.target.id!=="close-sheet"&&ev.target!==el)return;
-  if(el.dataset.a==="close-sheet"&&el.id==="close-sheet"){sh=null;render();return}
-  try{await f(el,ev)}
-  catch(e){console.error(e);toast(e.code==="permission-denied"?"Permission denied":"Failed: "+(e.code||e.message))}
+  if(el.dataset.a==="close-sheet"&&ev.target!==el)return;
+  try{await f(el,ev)}catch(e){console.error(e);toast(e.code==="permission-denied"?"Permission denied":"Failed: "+(e.code||e.message))}
 });
+document.addEventListener("change",e=>{const k=e.target.dataset?.f;if(!k)return;FILES[k]=e.target.files[0];const n=$("#"+k+"-n");if(n)n.textContent=FILES[k]?FILES[k].name:"No file chosen"});
 document.addEventListener("focusout",()=>setTimeout(()=>{if(dirty)render()},150));
-document.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="msgtext")actions.send()});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter")return;if(e.target.id==="msgtext")actions.send();if(e.target.id==="ai-text")actions["ai-send"]()});
 setTimeout(()=>$("#splash")?.remove(),6000);
 </script></body></html>
